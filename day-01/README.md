@@ -89,3 +89,101 @@ Suppose you create a Deployment with three replicas.
 If one Pod fails, Kubernetes works to bring the number of replicas back to three.
 
 
+# Kubernetes Architecture 
+
+--> Kubernetes architecture is the design and structure of a Kubernetes cluster. It explains how different components work together to deploy, manage, schedule, monitor, and maintain containerized applications.
+
+Kubernetes architecture tells us:
+- Where our application containers run.
+- Who manages the containers.
+- Who decides which node will run a Pod.
+- How applications communicate with each other.
+- How Kubernetes maintains the desired number of replicas.
+- How the cluster manages failures.
+
+
+A Kubernetes cluster is mainly divided into two major parts:
+1. Control Plane — The brain of Kubernetes.
+2. Worker Nodes — The machines where our applications run.
+
+
+The most important architecture concepts
+- Control Plane = Brain of Kubernetes.
+- API Server = Entry point for Kubernetes API requests.
+- etcd = Stores cluster data.
+- Scheduler = Selects a node for a Pod.
+- Controller Manager = Maintains desired state.
+- Kubelet = Ensures Pods are running.
+- Kube-proxy = Implements Service networking rules.
+- Container Runtime = Runs containers.
+- Pod = Smallest deployable unit.
+- Worker Node = Runs application workloads.
+
+# Kubernetes Architecture Image here 
+
+
+
+
+
+
+
+
+
+
+# Control Plane Vs Worker Node 
+
+1. Control Plane
+
+The Control Plane is the brain of a Kubernetes cluster. It manages and controls the entire cluster, makes decisions, monitors worker nodes, and ensures that applications run according to the desired configuration.
+
+
+Main components of Control Plane
+Component	Simple explanation
+API Server	Entry point of Kubernetes. Receives all requests.
+Scheduler	Decides which Worker Node should run a new Pod.
+Controller Manager	Monitors the cluster and maintains the desired state.
+etcd	Stores Kubernetes cluster data and configuration.
+
+2. Worker Node
+
+A Worker Node is a machine (physical or virtual) inside a Kubernetes cluster where your actual applications run.
+
+Main components of Worker Node
+
+Component	        Simple explanation
+Kubelet	                Communicates with the Control Plane and ensures Pods are running as instructed.
+Kube-proxy	        Helps manage network communication for Kubernetes Services.
+Container Runtime	Runs containers, for example, containerd or CRI-O.
+Pods	                 Smallest deployable units in Kubernetes that contain containers.
+
+
+
+#  Kubernetes Vs Docker 
+
+# Difference Between Docker and Kubernetes
+
+| Basis | Docker | Kubernetes |
+|---|---|---|
+| **Definition** | Docker is a containerization platform used to build, package, and run applications inside containers. | Kubernetes is a container orchestration platform used to manage and control containers across multiple machines. |
+| **Main Purpose** | To create and run containers. | To manage and orchestrate containers. |
+| **Working** | Runs applications inside individual containers. | Manages multiple containers across multiple nodes. |
+| **Container Management** | Provides basic container management. | Provides advanced container management. |
+| **Scaling** | Containers can be scaled manually. | Automatically scales applications based on configuration and resource usage. |
+| **Load Balancing** | Does not provide Kubernetes-style built-in service load balancing. | Provides service-based load balancing across application Pods. |
+| **Self-Healing** | Does not automatically provide Kubernetes-style self-healing. | Automatically restarts or replaces failed containers and Pods to maintain the desired state. |
+| **Networking** | Provides container networking. | Provides networking between Pods and Services across a cluster. |
+| **Deployment** | Applications can be deployed using Docker commands and Docker Compose. | Applications can be deployed using YAML files and `kubectl`. |
+| **Architecture** | Uses Docker Engine to build and run containers. | Uses a Control Plane and Worker Nodes to manage workloads. |
+| **High Availability** | Requires additional tools and configuration. | Supports high availability through multiple nodes and replicas. |
+| **Storage** | Supports volumes to store persistent data. | Supports Persistent Volumes (PV) and Persistent Volume Claims (PVC). |
+| **Best For** | Building, packaging, and running containerized applications. | Managing, scaling, and maintaining containerized applications in production. |
+| **Example** | Running an Nginx container using `docker run`. | Running multiple Nginx Pods using Kubernetes Deployments. |
+
+## Quick Revision
+
+- Docker = Containerization
+- Kubernetes = Container Orchestration
+
+**Remember:** Docker builds and runs containers, whereas Kubernetes manages containerized applications at scale.
+
+ 
