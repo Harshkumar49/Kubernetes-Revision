@@ -121,6 +121,7 @@ The most important architecture concepts
 
 # Kubernetes Architecture Image here 
 
+<img width="1536" height="1024" alt="Kubernetes Architecture Infographic" src="https://github.com/user-attachments/assets/dd407110-7148-4409-83cc-b79e69941c8f" />
 
 
 
