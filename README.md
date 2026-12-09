@@ -17,9 +17,9 @@ This repository contains my daily learning, practical examples, YAML files, comm
 
 | Day | Topics |
 |---|---|
-| Day 01 | Kubernetes Introduction & Cluster Setup |
-| Day 02 | Pods & Multi-Container Pods |
-| Day 03 | ReplicaSets & ReplicationControllers |
+| Day 01 | Introduction to kubernetes  |
+| Day 02 | kubernetes architecture Components |
+| Day 03 | Install Kubernetes cluster and setup  |
 
 
 ## 🛠️ Tools & Technologies
