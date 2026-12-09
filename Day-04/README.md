@@ -1,0 +1,209 @@
+ Day 04 — Pods
+- What is a Pod?
+- Pod lifecycle
+- Single-container Pod
+- Multi-container Pod
+- Pod YAML
+- Imperative vs Declarative approach
+- Labels and selectors
+- Pod logs and exec
+- Pod deletion
+
+# What is Pod ?
+
+A Pod is the smallest deployable unit in Kubernetes. It is a wrapper around one or more containers that share network resources and can share storage.
+
+Example: If you want to run an Nginx application in Kubernetes, you create a Pod that contains an Nginx container.
+
+Command -:
+
+kubectl run nginx-pod --image=nginx
+
+# Pod Lifecycle ?
+
+Pod lifecycle describes the different phases a Pod goes through from creation to termination. Kubernetes uses these phases to track the current state of a Pod.
+
+Main Pod phases:
+Phase	       Description
+Pending	       Pod is accepted but containers are not running yet.
+Running	       At least one container is running or starting.
+Succeeded      All containers have completed successfully.
+Failed	       All containers have terminated, and at least one failed.
+Unknown	       Kubernetes cannot determine the Pod's current state.
+
+# Check Pod status
+kubectl get pods
+
+# Get detailed Pod information
+kubectl describe pod nginx-pod
+
+# What is Single-container-pod ?
+
+A Single-Container Pod contains only one container inside it. This is the most common type of Pod used to run applications in Kubernetes.
+
+single container pod yaml file -:
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+
+# What is Multi-Container-Pod ?
+
+A Multi-Container Pod contains two or more containers that run together inside the same Pod. These containers share the same network namespace, IP address, and can share storage volumes.
+
+Example: An Nginx container serves web pages while a sidecar container collects application logs.
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: multi-container-pod
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+
+    - name: sidecar
+      image: busybox
+      command: ["sh", "-c", "while true; do echo Collecting logs; sleep 10; done"]
+
+# what is Pod Yaml ?
+
+Pod YAML is a configuration file used to define how a Pod should be created in Kubernetes. It specifies details such as the Pod name, container image, ports, and other settings.
+
+example 
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+
+run this yaml file with command -:
+--> kubectl apply -f pod.yaml
+
+
+# Imperative Vs Declarative approach 
+
+The Imperative approach means telling Kubernetes exactly what command to execute to create or manage a resource. The Declarative approach means defining the desired state in a YAML file and allowing Kubernetes to maintain that state.
+
+
+Basis	           Imperative	               Declarative
+Method	           Uses commands	       Uses YAML files
+Approach           Direct instructions	       Desired state
+Management         Command-based	       Configuration-based
+Example	kubectl    run nginx --image=nginx     kubectl apply -f pod.yaml
+
+
+Example Imperative command -:
+
+kubectl run nginx-pod --image=nginx
+
+
+Example Declarative command -:
+
+kubectl apply -f pod.yaml
+
+
+# Labels and Selectors
+
+labels 
+
+Labels are key-value pairs attached to Kubernetes objects such as Pods, Deployments, and Services. They help organize, identify, and group Kubernetes resources based on their purpose or environment.
+
+Example: You can assign app: nginx to an Nginx Pod to identify that it belongs to the Nginx application.
+
+Selectors
+
+Selectors are used to identify and filter Kubernetes resources using their labels. For example, a Service uses a selector to find and connect to Pods having matching labels.
+
+Example:
+
+Suppose you have three Pods:
+Pod Name	Label
+nginx-pod	app: nginx
+mysql-pod	app: mysql
+redis-pod	app: redis
+
+# Two type of selectors are -:
+
+1. equality-based-selectors
+2. set-based-selectors
+
+1. Equality-based-selectors
+
+Equality-based selectors select resources by matching a label key with an exact value. They support equality (= or ==) and inequality (!=) operators
+
+# Find Pods where app is nginx
+kubectl get pods -l app=nginx
+
+# Find Pods where environment is not production
+kubectl get pods -l environment!=production
+
+# Find Pods where app equals nginx
+kubectl get pods -l app==nginx
+
+2. Set-based-selectos
+
+Set-based selectors select resources based on a set of possible values or the existence of a label. They support operators such as in, notin, and exists (label existence).
+
+# Find Pods with environment development or testing
+kubectl get pods -l 'environment in (development,testing)'
+
+# Find Pods where environment is not production or testing
+kubectl get pods -l 'environment notin (production,testing)'
+
+# Find Pods that have an app label
+kubectl get pods -l app
+
+
+
+
+# Pod Logs and Exec 
+
+Pod logs are used to check the output generated by containers running inside a Pod. The kubectl exec command allows you to execute commands inside a running container for troubleshooting and debugging.
+
+# View Pod logs
+kubectl logs nginx-pod
+
+# Follow live logs
+kubectl logs -f nginx-pod
+
+# Open a shell inside the container
+kubectl exec -it nginx-pod -- /bin/bash
+
+# Run a command inside the container
+kubectl exec nginx-pod -- ls
+
+# for multi-container-pod 
+
+# View logs of a specific container
+kubectl logs multi-container-pod -c nginx
+
+# Execute command inside a specific container
+kubectl exec -it multi-container-pod -c nginx -- /bin/bash
+
+
+# Pod Deletion 
+
+Pod deletion means removing a Pod from the Kubernetes cluster. Once deleted, Kubernetes stops its containers and removes the Pod resource from the cluster.
+
+# Delete a specific Pod
+kubectl delete pod nginx-pod
+
+# Delete a Pod using YAML file
+kubectl delete -f pod.yaml
+
+# Delete all Pods in the current namespace
+kubectl delete pods --all
