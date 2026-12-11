@@ -20,6 +20,7 @@ This repository contains my daily learning, practical examples, YAML files, comm
 | Day 01 | Introduction to kubernetes  |
 | Day 02 | kubernetes architecture Components |
 | Day 03 | Install Kubernetes cluster and setup  |
+| Day 04 | Pods Lifecycle   |
 
 
 ## 🛠️ Tools & Technologies
