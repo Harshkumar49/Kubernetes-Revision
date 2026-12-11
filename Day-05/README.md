@@ -16,12 +16,12 @@
 
 --> Create a configuration file for your first Kubernetes cluster.
 
-mkdir day-05
-cd day-05
+ - mkdir day-05
+ - cd day-05
 
 --> Create Yaml file 
 
-vim kind-cluster.yml
+  - vim kind-cluster.yml
 
 --> kind-cluster.yml file look like this 
 
@@ -36,17 +36,17 @@ nodes:
 
 -- Command execute it after the create yml file
 
-kind create cluster --name my-first-cluster --config kind-cluster.yml
+  - kind create cluster --name my-first-cluster --config kind-cluster.yml
 
 # 5. Verify Cluster Creation
 
 --> Command check kind cluster 
 
-kind get clusters
+  - kind get clusters
 
 --> Check Kubernetes nodes:
 
-kubectl get nodes
+  - kubectl get nodes
 
 --> Expected Output 
 
@@ -58,28 +58,28 @@ my-first-cluster-worker         Ready    <none>
 
 --> Check the current Kubernetes context:
 
-kubectl config current-context
+   - kubectl config current-context
 
 --> Expected:
 
-kind-my-first-cluster
+  - kind-my-first-cluster
 
 --> Check all available contexts:
 
-kubectl config get-contexts
+   - kubectl config get-contexts
 
 --> if you want to switch cluster first to second then do this
 
-kubectl config use-context kind-second-cluster
+  - kubectl config use-context kind-second-cluster
 
 # 7. Delete Your First Cluster
 
 --> After completing the practice, delete your cluster:
 
-kind delete cluster --name my-first-cluster
+  - kind delete cluster --name my-first-cluster
 
 --> verify cluster is delete ya not 
 
- kind get clusters
+  - kind get clusters
 
 
