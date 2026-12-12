@@ -288,12 +288,14 @@ Unknown
 # 11. Troubleshooting Common Pod Issues
 
 - Sometimes a Pod does not start successfully. Here are some common issues.
-Problem	                          Possible reason
-ImagePullBackOff	          Kubernetes cannot pull the container image.
-CrashLoopBackOff	          Container repeatedly starts and crashes.
-Pending	                          Scheduling or resource problems.
-ErrImagePull	                  Image download failed.
-CreateContainerConfigError	  Container configuration problem.
+  
+|Problem |	                          Possible reason |
+|---|---|
+|ImagePullBackOff	|          Kubernetes cannot pull the container image. |
+|CrashLoopBackOff	|          Container repeatedly starts and crashes. |
+|Pending	  |                        Scheduling or resource problems. |
+|ErrImagePull	  |                Image download failed. |
+|CreateContainerConfigError|	  Container configuration problem.|
 
 
 # Troubelshooting command for pods 
@@ -318,16 +320,17 @@ kubectl get events
 
 # 12. Common Practical Command Use Daily for Pods
 
-Task	                          Command
-Create a Pod	                  kubectl apply -f pod.yml
-List Pods	                      kubectl get pods
-List Pods with details	        kubectl get pods -o wide
-Describe Pod	                  kubectl describe pod nginx-pod
-Check Pod logs	                 kubectl logs nginx-pod
-Enter a container	               kubectl exec -it nginx-pod -- /bin/bash
-Get YAML output	               kubectl get pod nginx-pod -o yaml
-Watch Pod status 	       kubectl get pods -w
-Delete Pod	               kubectl delete pod nginx-pod
-Delete using file	       kubectl delete -f pod.yml
+|Task	 |                         Command |
+|---|---|
+|Create a Pod|	                  kubectl apply -f pod.yml|
+|List Pods	|                      kubectl get pods  |
+|List Pods with details	|        kubectl get pods -o wide |
+|Describe Pod	 |                 kubectl describe pod nginx-pod |
+|Check Pod logs	|                 kubectl logs nginx-pod |
+|Enter a container	|               kubectl exec -it nginx-pod -- /bin/bash |
+|Get YAML output	 |              kubectl get pod nginx-pod -o yaml |
+|Watch Pod status 	|       kubectl get pods -w |
+|Delete Pod	 |              kubectl delete pod nginx-pod |
+|Delete using file |	       kubectl delete -f pod.yml |
 
 
