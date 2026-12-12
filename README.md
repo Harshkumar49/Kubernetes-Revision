@@ -1,4 +1,4 @@
-# Kubernetes Learning & CKA Preparation
+# Kubernetes Learning & Practice
 
 Welcome to my **Kubernetes Learning Repository!** 🚀
 
@@ -22,6 +22,7 @@ This repository contains my daily learning, practical examples, YAML files, comm
 | Day 03 | Install Kubernetes cluster and setup  |
 | Day 04 | Pods Lifecycle   |
 | Day 05 | Create Your First Cluster using kind   |
+| Day 06 | Introduction to Yaml file    |
 
 
 ## 🛠️ Tools & Technologies
