@@ -1,4 +1,4 @@
-# Day 06 – Create and Manage Pods Using YAML
+# Day 07  – Create and Manage Pods Using YAML
 
 1. What is a Pod?
 A Pod is the smallest deployable unit in Kubernetes. It represents one or more containers that run together on the same Kubernetes worker node.
@@ -318,13 +318,13 @@ kubectl get events
 
 # 12. Common Practical Command Use Daily for Pods
 
-Task	                       Command
-Create a Pod	               kubectl apply -f pod.yml
-List Pods	               kubectl get pods
-List Pods with details	       kubectl get pods -o wide
-Describe Pod	               kubectl describe pod nginx-pod
-Check Pod logs	               kubectl logs nginx-pod
-Enter a container	       kubectl exec -it nginx-pod -- /bin/bash
+Task	                          Command
+Create a Pod	                  kubectl apply -f pod.yml
+List Pods	                      kubectl get pods
+List Pods with details	        kubectl get pods -o wide
+Describe Pod	                  kubectl describe pod nginx-pod
+Check Pod logs	                 kubectl logs nginx-pod
+Enter a container	               kubectl exec -it nginx-pod -- /bin/bash
 Get YAML output	               kubectl get pod nginx-pod -o yaml
 Watch Pod status 	       kubectl get pods -w
 Delete Pod	               kubectl delete pod nginx-pod
