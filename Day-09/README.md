@@ -17,13 +17,14 @@ It is important because Without Deployments, managing Pods manually becomes diff
 
 Kubernetes Deployments provide the following benefits:
 
-|Feature  |	                           Description  |
-|Replica Management |	           Maintains the desired number of Pods. |
-|Self-Healing	    |               Recreates Pods when they are deleted or fail.|
-|Scaling	     |                      Increases or decreases the number of Pods.|
-|Rolling Updates    |	                   Updates applications without taking everything down at once.|
-|Rollback	     |              Allows you to return to a previous application version. |
-|Declarative Management	|           You define the desired state in YAML.|
+| Feature                  | Description                                                   |
+|--------------------------|---------------------------------------------------------------|
+| Replica Management       | Maintains the desired number of Pods.                         |
+| Self-Healing             | Recreates Pods when they are deleted or fail.                 |
+| Scaling                  | Increases or decreases the number of Pods.                    |
+| Rolling Updates          | Updates applications without taking everything down at once. |
+| Rollback                 | Allows you to return to a previous application version.       |
+| Declarative Management   | You define the desired state in YAML.                         |
 
 # Deployment Architecture
 
@@ -75,19 +76,20 @@ spec:
 
 Let's understand every important field.
 
-|Field	   |                     Explanation|
-|apiVersion: apps/v1|	        API version used for Deployment.
-|kind: Deployment|	        Defines the Kubernetes resource type.
-|metadata	  |              Contains Deployment information.
-|name	  |                      Name of the Deployment.
-|spec	   |                     Defines the desired configuration.
-|replicas: 3 |	                Requests 3 Pods.
-|selector |	                Identifies which Pods belong to this Deployment.
-|matchLabels |	                Matches Pods using labels.
-|template |	                Defines the Pod configuration.
-|containers |	                Defines containers inside the Pod.
-|image	  |                      Specifies the Docker image.
-|containerPort |	                Documents the port exposed by the container.
+| Field                  | Explanation                                               |
+|------------------------|-----------------------------------------------------------|
+| `apiVersion: apps/v1`  | API version used for Deployment.                          |
+| `kind: Deployment`     | Defines the Kubernetes resource type.                     |
+| `metadata`             | Contains Deployment information.                           |
+| `name`                 | Name of the Deployment.                                   |
+| `spec`                 | Defines the desired configuration.                        |
+| `replicas: 3`          | Requests 3 Pods.                                          |
+| `selector`             | Identifies which Pods belong to this Deployment.          |
+| `matchLabels`          | Matches Pods using labels.                                |
+| `template`             | Defines the Pod configuration.                            |
+| `containers`           | Defines containers inside the Pod.                        |
+| `image`                | Specifies the container image.                            |
+| `containerPort`        | Documents the port exposed by the container.              |
 
 - Run this Command after create this yaml file
 
@@ -317,13 +319,14 @@ kubectl get deployments -A
 
 # Deployment vs ReplicaSet vs Pod
 
-Feature	                Deployment	                            ReplicaSet	                       Pod
-Purpose	                Manages application releases	            Maintains Pod replicas	       Runs containers
-Scaling	                Yes	                                    Yes	                               No
-Self-Healing	        Through ReplicaSet	                    Yes	                               No
-Rolling Updates	        Yes	                                    No	                               No
-Rollback	        Yes	                                    No	                               No
-Manages	                ReplicaSets	                            Pods	                       Containers
+| Feature         | Deployment             | ReplicaSet          | Pod                 |
+|-----------------|------------------------|---------------------|---------------------|
+| Purpose         | Manages application releases | Maintains Pod replicas | Runs containers |
+| Scaling         | Yes                    | Yes                 | No                  |
+| Self-Healing    | Through ReplicaSet     | Yes                 | No                  |
+| Rolling Updates | Yes                    | No                  | No                  |
+| Rollback        | Yes                    | No                  | No                  |
+| Manages         | ReplicaSets             | Pods                | Containers          |
 
 
 
