@@ -24,6 +24,7 @@ This repository contains my daily learning, practical examples, YAML files, comm
 | Day 05 | Create Your First Cluster using kind   |
 | Day 06 | Introduction to Yaml file    |
 | Day 07 | Create and Manage Pod Using Yaml   |
+| Day 08 | Kubernetes Namespaces   |
 
 
 ## 🛠️ Tools & Technologies
